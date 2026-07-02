@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  :root{
+    --navy:#0b2340;
+    --blue:#2b8fd6;
+    --lightblue:#eaf4fc;
+    --grey:#5b6b7a;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif;}
+  body{background:var(--lightblue);}
+  .wrap{max-width:960px;margin:0 auto;background:var(--white);box-shadow:0 10px 40px rgba(11,35,64,0.12);}
+
+  /* Header */
+  .brand-bar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 40px;background:var(--navy);color:var(--white);
+  }
+  .brand-bar .logo{font-size:22px;font-weight:700;letter-spacing:0.5px;}
+  .brand-bar .logo span{color:var(--blue);}
+  .brand-bar .tag{font-size:12px;color:#a9c1d8;}
+
+  /* Hero */
+  .hero{
+    display:grid;grid-template-columns:220px 1fr;
+  }
+  .photo-frame{
+    position:relative;background:linear-gradient(160deg,#16385e,#0b2340);
+    display:flex;align-items:center;justify-content:center;min-height:240px;
+  }
+  .photo-placeholder{
+    width:130px;height:130px;border-radius:50%;background:var(--white);
+    display:flex;align-items:center;justify-content:center;
+    font-size:40px;font-weight:700;color:var(--navy);
+    box-shadow:0 8px 24px rgba(0,0,0,0.35);
+    border:3px solid var(--blue);
+  }
+
+  .info{padding:32px 40px;}
+  .signature-name{
+    font-family:'Brush Script MT',cursive;
+    font-size:44px;color:var(--blue);margin-bottom:2px;
+  }
+  .full-name{font-size:20px;font-weight:700;color:var(--navy);}
+  .role{font-size:14px;color:var(--grey);margin-bottom:16px;}
+  .contact-line{font-size:14px;color:var(--navy);margin:4px 0;}
+  .contact-line b{color:var(--navy);}
+  .contact-line a{color:var(--blue);text-decoration:none;}
+  .contact-line a:hover{text-decoration:underline;}
+
+  .agency{margin-top:18px;padding-top:16px;border-top:1px solid #e2ecf4;}
+  .agency-name{font-weight:700;color:var(--navy);font-size:16px;}
+  .agency-name span{color:var(--blue);font-weight:400;}
+  .agency-sub{font-size:11px;color:var(--grey);margin-top:2px;}
+
+  /* CTA */
+  .cta-bar{padding:22px 40px;background:var(--lightblue);text-align:center;}
+  .cta-bar.alt{background:#ffffff;border-top:1px solid #e2ecf4;border-bottom:1px solid #e2ecf4;}
+  .cta-btn{
+    display:inline-block;background:var(--blue);color:var(--white);
+    padding:14px 32px;border-radius:30px;text-decoration:none;
+    font-weight:700;font-size:15px;letter-spacing:0.3px;
+    box-shadow:0 6px 18px rgba(43,143,214,0.4);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .cta-btn.navy{background:var(--navy);}
+  .cta-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(43,143,214,0.5);}
+  .cta-sub{font-size:12px;color:var(--grey);margin-top:10px;}
+
+  /* Form */
+  .form-section{padding:36px 40px;}
+  .form-section h3{color:var(--navy);font-size:18px;margin-bottom:6px;}
+  .form-section p.lead{color:var(--grey);font-size:13px;margin-bottom:20px;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .form-grid .full{grid-column:1/-1;}
+  label{font-size:12px;font-weight:700;color:var(--navy);display:block;margin-bottom:5px;}
+  input, textarea{
+    width:100%;padding:10px 12px;border:1px solid #cfe0f0;border-radius:8px;
+    font-size:14px;color:var(--navy);outline:none;
+  }
+  input:focus, textarea:focus{border-color:var(--blue);}
+  textarea{resize:vertical;min-height:70px;}
+  .submit-btn{
+    margin-top:18px;background:var(--navy);color:var(--white);border:none;
+    padding:12px 26px;border-radius:8px;font-weight:700;cursor:pointer;font-size:14px;
+  }
+  .submit-btn:hover{background:#132d4f;}
+  .status-msg{margin-top:14px;font-size:13px;padding:10px 14px;border-radius:8px;display:none;}
+  .status-msg.ok{display:block;background:#e6f7ec;color:#1e7a3d;}
+  .status-msg.err{display:block;background:#fdeaea;color:#b3261e;}
+
+  /* Admin */
+  .admin-toggle{
+    text-align:center;padding:10px;font-size:12px;color:var(--grey);
+    cursor:pointer;text-decoration:underline;
+  }
+  .admin-panel{display:none;padding:24px 40px 40px;border-top:1px solid #e2ecf4;}
+  .admin-panel.open{display:block;}
+  .admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+  .admin-header h3{color:var(--navy);font-size:16px;}
+  .export-btn{
+    background:var(--blue);color:#fff;border:none;padding:8px 16px;
+    border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;
+  }
+  table{width:100%;border-collapse:collapse;font-size:12px;}
+  th,td{text-align:left;padding:8px;border-bottom:1px solid #eef3f8;color:var(--navy);}
+  th{color:var(--grey);font-weight:700;font-size:11px;text-transform:uppercase;}
+  .empty{color:var(--grey);font-size:12px;padding:16px 0;}
+
+  footer{text-align:center;padding:16px;font-size:11px;background:var(--navy);color:#a9c1d8;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand-bar">
+    <div class="logo">keys<span>2</span>coastalliving</div>
+    <div class="tag">Your Dolphin Coast property partner</div>
+  </div>
+
+  <div class="hero">
+    <div class="photo-frame">
+      <img id="profilePhoto" src="https://i.postimg.cc/GmVNPqFy/Eunece-Cut.png" alt="Eunece Venter"
+           style="width:130px;height:130px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--blue);box-shadow:0 8px 24px rgba(0,0,0,0.35);display:none;"
+           onload="this.style.display='block'; document.getElementById('photoFallback').style.display='none';"
+           onerror="this.style.display='none';">
+      <div class="photo-placeholder" id="photoFallback">EV</div>
+    </div>
+    <div class="info">
+      <div class="signature-name">Eunece</div>
+      <div class="full-name">Venter</div>
+      <div class="role">Candidate Property Practitioner</div>
+
+      <div class="contact-line"><b>C</b> <a href="https://wa.me/27825426671" target="_blank">082 542 6671</a> &nbsp; <b>T</b> 032 946 2331</div>
+      <div class="contact-line"><a href="mailto:eunece.venter@harcourts.co.za">eunece.venter@harcourts.co.za</a></div>
+      <div class="contact-line"><a href="https://harcourts.co.za" target="_blank">harcourts.co.za</a></div>
+      <div class="contact-line">11 Jack Powell Road, Ballito, Durban, 4420</div>
+      <div class="contact-line">
+        <a href="https://www.facebook.com/profile.php?id=61590767978819" target="_blank">Facebook</a>
+        &nbsp;·&nbsp;
+        <a href="https://www.instagram.com/keys2coastalliving_eunece" target="_blank">Instagram</a>
+      </div>
+
+      <div class="agency">
+        <div class="agency-name">Harcourts <span>Dolphin Coast</span></div>
+        <div class="agency-sub">Epilite 173 CC t/a Harcourts Dolphin Coast, a franchisee of Harcourts South Africa (Pty) Ltd, registered with the PPRA.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-bar">
+    <a class="cta-btn" href="https://my.ooba.co.za/obi/?var1=DXX&var2=EUNE89&var3=OBIAgent" target="_blank" rel="noopener">
+      Get Pre-Approved for a Home Loan →
+    </a>
+    <div class="cta-sub">Free, no-obligation bond pre-approval powered by Ooba</div>
+  </div>
+
+  <div class="cta-bar alt">
+    <a class="cta-btn navy" href="https://www.cognitoforms.com/Harcourts3/OpenHouseSigninSheet" target="_blank" rel="noopener">
+      At an Open House? Sign In Here →
+    </a>
+  </div>
+
+  <div class="form-section">
+    <h3>Let's talk about your move to the coast</h3>
+    <p class="lead">Fill in your details below and I'll reach out to you personally — no call centre, no other agents involved.</p>
+
+    <form id="leadForm">
+      <div class="form-grid">
+        <div>
+          <label>Full Name</label>
+          <input type="text" id="f_name" required>
+        </div>
+        <div>
+          <label>Phone Number</label>
+          <input type="tel" id="f_phone" required>
+        </div>
+        <div>
+          <label>Email Address</label>
+          <input type="email" id="f_email" required>
+        </div>
+        <div>
+          <label>I'm interested in</label>
+          <input type="text" id="f_interest" placeholder="e.g. Buying, Selling, Pre-approval">
+        </div>
+        <div class="full">
+          <label>Message</label>
+          <textarea id="f_message" placeholder="Tell me a bit about what you're looking for..."></textarea>
+        </div>
+      </div>
+      <button type="submit" class="submit-btn">Send to Eunece</button>
+      <div id="statusMsg" class="status-msg"></div>
+    </form>
+  </div>
+
+  <div class="admin-toggle" id="adminToggle">View my collected enquiries ▾</div>
+  <div class="admin-panel" id="adminPanel">
+    <div class="admin-header">
+      <h3>My Enquiries</h3>
+      <button class="export-btn" id="exportBtn">Export to Excel (CSV)</button>
+    </div>
+    <div id="tableHolder"><div class="empty">Loading...</div></div>
+  </div>
+
+  <footer>© keys2coastalliving — Eunece Venter, Harcourts Dolphin Coast</footer>
+</div>
+
+<script>
+const STORAGE_PREFIX = 'lead:';
+
+async function saveLead(lead){
+  const key = STORAGE_PREFIX + Date.now();
+  await window.storage.set(key, JSON.stringify(lead), true);
+}
+
+async function getLeads(){
+  try{
+    const list = await window.storage.list(STORAGE_PREFIX, true);
+    if(!list || !list.keys) return [];
+    const leads = [];
+    for(const k of list.keys){
+      try{
+        const res = await window.storage.get(k, true);
+        if(res && res.value) leads.push(JSON.parse(res.value));
+      }catch(e){}
+    }
+    leads.sort((a,b)=> new Date(b.submitted) - new Date(a.submitted));
+    return leads;
+  }catch(e){
+    return [];
+  }
+}
+
+function renderTable(leads){
+  const holder = document.getElementById('tableHolder');
+  if(!leads.length){
+    holder.innerHTML = '<div class="empty">No enquiries yet — they\\'ll appear here as people submit the form.</div>';
+    return;
+  }
+  let html = '<table><tr><th>Date</th><th>Name</th><th>Phone</th><th>Email</th><th>Interest</th><th>Message</th></tr>';
+  leads.forEach(l=>{
+    html += `<tr>
+      <td>${new Date(l.submitted).toLocaleString()}</td>
+      <td>${l.name||''}</td>
+      <td>${l.phone||''}</td>
+      <td>${l.email||''}</td>
+      <td>${l.interest||''}</td>
+      <td>${l.message||''}</td>
+    </tr>`;
+  });
+  html += '</table>';
+  holder.innerHTML = html;
+}
+
+document.getElementById('leadForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const statusEl = document.getElementById('statusMsg');
+  const lead = {
+    name: document.getElementById('f_name').value.trim(),
+    phone: document.getElementById('f_phone').value.trim(),
+    email: document.getElementById('f_email').value.trim(),
+    interest: document.getElementById('f_interest').value.trim(),
+    message: document.getElementById('f_message').value.trim(),
+    submitted: new Date().toISOString()
+  };
+  try{
+    await saveLead(lead);
+    statusEl.className = 'status-msg ok';
+    statusEl.textContent = "Thanks " + (lead.name || '') + "! I've received your details and I'll reach out to you personally very soon.";
+    e.target.reset();
+    if(document.getElementById('adminPanel').classList.contains('open')){
+      renderTable(await getLeads());
+    }
+  }catch(err){
+    statusEl.className = 'status-msg err';
+    statusEl.textContent = 'Something went wrong saving your enquiry. Please try again or contact me directly.';
+  }
+});
+
+document.getElementById('adminToggle').addEventListener('click', async ()=>{
+  const panel = document.getElementById('adminPanel');
+  panel.classList.toggle('open');
+  if(panel.classList.contains('open')){
+    document.getElementById('tableHolder').innerHTML = '<div class="empty">Loading...</div>';
+    renderTable(await getLeads());
+  }
+});
+
+document.getElementById('exportBtn').addEventListener('click', async ()=>{
+  const leads = await getLeads();
+  if(!leads.length){ alert('No enquiries to export yet.'); return; }
+  const headers = ['Date','Name','Phone','Email','Interest','Message'];
+  const rows = leads.map(l => [
+    new Date(l.submitted).toLocaleString(),
+    l.name||'', l.phone||'', l.email||'', l.interest||'', (l.message||'').replace(/\\n/g,' ')
+  ]);
+  const csv = [headers, ...rows].map(r =>
+    r.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(',')
+  ).join('\\n');
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'keys2coastalliving_enquiries.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+});
+</script>
+</body>
+</html>
